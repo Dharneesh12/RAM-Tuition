@@ -1,10 +1,16 @@
 import React from 'react';
-import ReactDOM from 'react-dom/client';
+import { createRoot } from 'react-dom/client';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/sora';
+import './styles.css';
 import App from './App.jsx';
-import './index.css';
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+// Apply the saved theme before first paint to avoid a flash.
+const saved = localStorage.getItem('rtc-theme');
+document.documentElement.dataset.theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <App />
-  </React.StrictMode>
+  </React.StrictMode>,
 );

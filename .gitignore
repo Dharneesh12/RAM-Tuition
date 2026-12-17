@@ -22,3 +22,7 @@ npm-debug.log*
 
 # runtime data store
 backend/src/db/data.json
+
+# local embedded database
+.data/
+frontend/.data/
