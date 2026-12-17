@@ -83,7 +83,9 @@ async function createPglite(dataDir) {
 }
 
 async function init() {
-  const url = process.env.DATABASE_URL;
+  // Accept the names set by Vercel's Neon / Postgres / Supabase integrations.
+  const url = process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.DATABASE_URL_UNPOOLED
+    || process.env.POSTGRES_PRISMA_URL || process.env.POSTGRES_URL_NON_POOLING;
   let db;
   if (url) {
     db = await createPg(url);
