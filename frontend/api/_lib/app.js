@@ -56,6 +56,13 @@ export function createApp() {
   const api = express.Router();
   api.use(securityHeaders);
   api.use(originCheck);
+  // Health + configuration diagnostic: exposes variable NAMES only, never values.
+  api.get('/health', (req, res) => res.json({
+    ok: true,
+    commit: (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || null,
+    env: process.env.VERCEL_ENV || null,
+    databaseVars: Object.keys(process.env).filter((k) => /^(DATABASE|POSTGRES|PG|NEON)/.test(k)).sort(),
+  }));
   api.use(async (req, res, next) => {
     try {
       await ensureBootstrap();
@@ -66,7 +73,6 @@ export function createApp() {
   });
   api.use(express.json({ limit: '200kb', strict: true }));
 
-  api.get('/health', (req, res) => res.json({ ok: true }));
   api.use('/auth', authRoutes);
 
   // Everything below requires a valid session.
